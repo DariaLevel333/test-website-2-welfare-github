@@ -1,7 +1,6 @@
 # Test-Website-2: Welfare
 ## Setting up the project
 ```
-npm run prepare
 npm install
 ```
 
