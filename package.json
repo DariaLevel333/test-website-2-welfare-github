@@ -7,10 +7,12 @@
     "test:playwright": "npx playwright test"
   },
   "devDependencies": {
+    "@level-ci/a11y-playwright": "^0.1.1-preview-20251023023158",
+    "@level-ci/cli": "^0.1.9-beta.25",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^20.11.30",
     "cypress": "^13.3.3",
     "express": "^4.19.2",
-    "@playwright/test": "^1.42.1",
-    "@types/node": "^20.11.30",
     "typescript": "^5.0.2"
   }
 }
