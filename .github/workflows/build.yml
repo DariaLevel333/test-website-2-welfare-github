@@ -1,28 +1,52 @@
-name: Node.js CI
+// build.yml
+
+name: Level CI Analysis
 on:
   pull_request:
-    branches: ['main']
+    branches:
+      - "**"
   push:
-    branches: ['main']
+    branches:
+      - main
+      - develop
+      - "release/**"
+      - "hotfix/**"
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [18.x]
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
       - name: Install npm packages
+        run: npm ci
+        env:
+          CLOUDSMITH_TOKEN: ${{ secrets.CLOUDSMITH_TOKEN }}
+      
+      # Serve the site on port 1342 (adjust command to your project)
+      # Using http-server as an example; you can use your own start script
+      - name: Start local web server on 1342
         run: |
-          npm install
-          nohup npm run dev > output.log 2>&1 &
-          sleep 5
-          curl -I http://localhost:1342/
-      - name: Run Cypress tests
-        run: |
-          npm run test:cypress
-      # - name: Run Playwright tests
-      #   run: |
-      #     npx playwright install chromium
-      #     npm run test:playwright
+          npx http-server src -p 1342 --silent &
+          echo "Server PID: $!"
+
+      # Wait for the server to be reachable
+      - name: Wait for localhost:1342
+        run: npx wait-on http://127.0.0.1:1342
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium
+      - name: Run Playwright tests
+        run: npm run test:playwright
+
+      - name: Level CI Accessibility Analysis
+        uses: levelaccess/level-ci@dev
+        env:
+          LEVEL_CI_TOKEN: ${{ secrets.LEVEL_CI_TOKEN }}
+          NGROK_AUTHTOKEN: ${{ secrets.NGROK_AUTHTOKEN }}
+        with:
+          token: ${{ secrets.LEVEL_CI_TOKEN }}
+          report_paths: './level-ci-reports'

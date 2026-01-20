@@ -9,6 +9,8 @@
   "devDependencies": {
     "@level-ci/a11y-playwright": "^0.1.1-preview-20251023023158",
     "@level-ci/cli": "^0.1.9-beta.25",
+    "@level-ci/localtunnel": "^0.1.6-alpha.2846",
+    "@level-ci/ngrok": "^0.1.6-alpha.2846",
     "@playwright/test": "^1.56.1",
     "@types/node": "^20.11.30",
     "cypress": "^13.3.3",
