@@ -1,5 +1,3 @@
-// build.yml
-
 name: Level CI Analysis
 on:
   pull_request:
